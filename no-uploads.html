@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>No uploads, ever: the case for client-side media tools — UMD Field Notes</title>
+<meta name="description" content="Why UMD's 89 free browser media tools process files locally with no uploads: privacy, speed, and cost — and where client-side processing stops and desktop software begins.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;line-height:1.65;color:#1c1e21}h1{line-height:1.25}h2{margin-top:2rem}a{color:#0b5cad}</style>
+</head>
+<body>
+<h1>No uploads, ever: the case for client-side media tools</h1>
+<p>Every "free online converter" on the internet asks for the same thing first: your file. Upload it to a server you know nothing about, wait in a queue behind strangers, and download the result — trusting that the copy left behind is deleted, eventually, by someone. When we built the <a href="https://umd.designoasisco.com/tools">free online media tools</a> on the UMD site, we chose the other architecture: client-side processing, where your browser does the work and the file never leaves your machine. This field note explains why, what it costs, and where it stops working.</p>
+<h2>The privacy argument is architectural, not promised</h2>
+<p>A privacy policy is a promise; an architecture is a fact. A server-side converter can promise to delete uploads within 24 hours, and you have no way to verify it. A client-side tool cannot retain your file because it never receives it — the processing happens in the tab, on your disk's doorstep, and closing the tab ends everything. For the files people most often need to process — ID scans for size-capped portals, unreleased music, client footage, family videos — that difference is the whole ballgame.</p>
+<h2>Speed: the upload was the slow part</h2>
+<p>For small media jobs, the network round trip dominates. Trimming ten seconds off a voice memo takes a second of compute and, on a server-based tool, a minute of uploading, queueing, and downloading. Client-side tools start instantly and work offline once loaded. Your CPU has been fast enough for these jobs for a decade; the browser finally exposes enough of it — Web Audio for sound, Canvas and native codecs for images, WebAssembly for everything else.</p>
+<h2>The honest limits</h2>
+<p>Client-side processing is not magic. Browser memory caps the size of file you can decode; a multi-gigabyte transcode belongs on the desktop. Exotic codecs may not decode at all. Long batch queues need an app that can run overnight without a tab staying open. That boundary is precisely why UMD exists in two parts: the browser tools for the daily small jobs, and a Windows desktop application — in development — for queues, libraries, and heavy work on media you own or are authorized to save.</p>
+<h2>What this means in practice</h2>
+<p>Reach for the browser first: <a href="https://umd.designoasisco.com/tools/audio-waveform-generator">generate a waveform image</a> for your podcast art, <a href="https://umd.designoasisco.com/compress-image-to-1mb">shrink a photo to a portal's 1MB cap</a>, trim a clip, check a file's format. When the job outgrows the tab, the <a href="https://umd.designoasisco.com/resources">guides and resources</a> cover the workflows — including <a href="https://umd.designoasisco.com/guide-download-own-youtube-videos">downloading your own YouTube videos</a> and keeping the results organized. And when the desktop app launches, the <a href="https://umd.designoasisco.com">UMD website</a> waitlist hears first.</p>
+<p>No uploads is not a feature toggle for us. It is the reason the tools can be free, private, and instant at the same time — and it is the standard the desktop app is being built to keep.</p>
+</body>
+</html>
