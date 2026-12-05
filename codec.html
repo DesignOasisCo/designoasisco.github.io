@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notes — What a Codec Actually Is | Universal Media Downloader</title>
+<style>body{font-family:system-ui,sans-serif;max-width:44rem;margin:2.5rem auto;padding:0 1.25rem;line-height:1.65;color:#1a1d23}h1{line-height:1.2}h2{margin-top:2rem}a{color:#6d28d9}</style>
+</head>
+<body>
+<h1>Field notes: what a codec actually is</h1>
+<p>"The file won't play" is the most common media problem in the world, and it is almost never a broken file. It is a codec problem — a mismatch between how the video was encoded and what the player knows how to decode. This note explains codecs plainly: what they are, why containers confuse everyone, and how to check a video codec before it wastes your afternoon.</p>
+<h2>Codec versus container: the envelope and the letter</h2>
+<p>A container — MP4, MKV, WebM, MOV — is the envelope: it holds the video stream, the audio streams, subtitles, and metadata, and says how they are packaged. A codec — H.264, H.265/HEVC, VP9, AV1 — is the letter's language: the actual compression method used to encode the video inside. Two files can both be ".mp4" while one plays everywhere and the other plays nowhere, because the envelopes match and the languages don't. Nearly every "corrupt file" panic is this distinction in disguise.</p>
+<h2>Why codecs exist at all</h2>
+<p>Raw video is enormous — a single minute of uncompressed 1080p runs to gigabytes. Codecs shrink it by exploiting redundancy: consecutive frames are mostly identical, so they store differences; the eye forgives certain detail losses, so they discard what you won't miss. Newer codecs (HEVC, AV1) squeeze harder than H.264 at the same quality, which is why the industry keeps moving — and why older players keep failing on newer files.</p>
+<h2>Check before you convert</h2>
+<p>The five-minute habit that prevents most media headaches: identify the codec first, then decide. Our step-by-step <a href="https://umd.designoasisco.com/guide-check-video-codec-windows">guide to checking a video codec on Windows</a> walks through it with free tools. If the codec is the problem, convert deliberately — the <a href="https://umd.designoasisco.com/tools">free online media tools</a> handle conversions locally in your browser, and the <a href="https://umd.designoasisco.com/tools/audio-waveform-generator">audio waveform generator</a> covers the audio half of the inspection. The <a href="https://umd.designoasisco.com/resources">guides and resources</a> collect the neighboring topics.</p>
+<h2>The short version</h2>
+<p>Container is packaging, codec is language, and most playback failures are translation problems. Learn to check the codec and you will never call a healthy file corrupt again. Universal Media Downloader — in development at Design Oasis Co. — is being built to make these checks automatic for media you own; the <a href="https://umd.designoasisco.com">UMD website</a> has the waitlist and the tools that already help today.</p>
+</body>
+</html>
